@@ -2,7 +2,7 @@
 
 A fictional auto shop that you and an AI agent can both use. The agent can search services, check open times and fill in the booking form. Only a person can confirm it.
 
-**[Open the live demo](https://michaewahl.github.io/webmcp-service-center/)**. The agent tools need a Chrome flag ([how to turn it on](#run-it)); the shop works by hand without it.
+**[Open the live demo](https://michaewahl.github.io/webmcp-service-center/)**. The agent tools work there in Chrome 159 on a computer, through a trial that ends by May 24, 2027. A local copy needs a Chrome flag ([how to turn it on](#run-it)). The shop works by hand without either.
 
 ![The agent has filled in the booking form, and the page is waiting for a person to confirm or decline](docs/waiting-for-you.png)
 
@@ -55,6 +55,7 @@ To try a real model, Google's [Model Context Tool Inspector](https://chromewebst
 - `src/shop.js` holds the shop's rules. People and agents go through the same ones.
 - `src/tools.js` registers the three tools with `document.modelContext.registerTool()`.
 - `src/app.js` runs the page. The form's submit handler is the only place that books.
+- `src/origin-trial.js` turns WebMCP on for the live demo's address.
 - `src/describe.js` puts dates, times and tool calls into words for people.
 - `src/scripted-agent.js` is the script behind the button.
 
