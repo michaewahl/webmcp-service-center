@@ -14,7 +14,11 @@ A one-page fictional shop ("Tidewater Auto Service") that works fully by hand. W
 
 A side panel logs every tool call: name, input, result and status.
 
-A "Run scripted agent" button drives the tools through the browser's own `getTools()` and `executeTool()`, so the demo works without an API key. It is labelled as a script, not an AI.
+Once something is booked, the panel also lists the booked appointments, newest first, whether a person or an agent started them.
+
+A short section on the page compares each step with and without WebMCP, and says what the shop gets from it. It makes no measured claims.
+
+A "Run scripted agent" button drives the tools through the browser's own `getTools()` and `executeTool()`, so the demo works without an API key. It is labelled as a script, not an AI. While it runs the button says "Agent running", then "Waiting for you" when a booking needs a decision.
 
 ## Acceptance criteria
 1. People and agents go through the same shop logic; there is no second code path.

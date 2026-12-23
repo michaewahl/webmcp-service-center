@@ -89,13 +89,37 @@ function showAvailability({ serviceId, date }) {
   refreshTimes();
 }
 
+function appointmentRow({ service, date, time, name, vehicle }) {
+  const row = document.createElement("li");
+  const title = document.createElement("strong");
+  title.textContent = service;
+  const when = document.createElement("p");
+  when.textContent = `${date} at ${time}`;
+  const who = document.createElement("p");
+  who.textContent = `${name}, ${vehicle}`;
+  row.append(title, when, who);
+  return row;
+}
+
+function showAppointments() {
+  $("appointments").replaceChildren(...shop.bookings().reverse().map(appointmentRow));
+  $("booked").hidden = false;
+}
+
 // Set while an agent's request waits for the person.
 let answerAgent = null;
+
+function labelRunButton() {
+  const isRunning = !$("stop-script").hidden;
+  const runningLabel = answerAgent ? "Waiting for you" : "Agent running";
+  $("run-script").textContent = isRunning ? runningLabel : "Run scripted agent";
+}
 
 function setWaiting(isWaiting) {
   form.classList.toggle("waiting", isWaiting);
   $("request-notice").hidden = !isWaiting;
   $("decline").hidden = !isWaiting;
+  labelRunButton();
 }
 
 function requestBooking(request, { signal }) {
@@ -140,6 +164,7 @@ form.addEventListener("submit", (event) => {
   );
   if (!booking) return;
   refreshTimes();
+  showAppointments();
   setBookingStatus(`Booked: ${booking.service}, ${booking.date} at ${booking.time}, for ${booking.name}.`);
   answerAgent?.(booking);
 });
@@ -154,6 +179,7 @@ async function runScript(modelContext) {
   const stop = () => controller.abort();
   $("run-script").disabled = true;
   $("stop-script").hidden = false;
+  labelRunButton();
   $("stop-script").addEventListener("click", stop);
   try {
     await runScriptedAgent({ modelContext, date: nextOpenDate(), signal: controller.signal });
@@ -166,6 +192,7 @@ async function runScript(modelContext) {
     $("stop-script").removeEventListener("click", stop);
     $("stop-script").hidden = true;
     $("run-script").disabled = false;
+    labelRunButton();
   }
 }
 

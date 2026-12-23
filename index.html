@@ -15,7 +15,7 @@
     <header>
       <p class="shop-name">Tidewater Auto Service</p>
       <h1>What is the car doing?</h1>
-      <p class="lede">Describe it, pick a time, and book. An AI agent can do the first two for you. Only you can do the last one.</p>
+      <p class="lede">Describe it, pick a time, and book. An AI agent can do the first two for you. Only you can do the last one. <a href="#why">Why this helps</a></p>
     </header>
 
     <section aria-labelledby="services-heading">
@@ -51,6 +51,44 @@
       </form>
     </section>
 
+    <section id="why" aria-labelledby="why-heading">
+      <h2 id="why-heading">Why give an agent tools?</h2>
+      <p>Agents can already use a site by reading it and clicking. WebMCP lets the site tell them how.</p>
+      <ul class="compare">
+        <li>
+          <h3>Find a service</h3>
+          <p><strong>Without WebMCP</strong> Reads the page and guesses which box is the search.</p>
+          <p class="with"><strong>With WebMCP</strong> Calls <code>search_services</code> with “squeaky brakes”.</p>
+        </li>
+        <li>
+          <h3>Pick a time</h3>
+          <p><strong>Without WebMCP</strong> Works the date picker and time buttons one click at a time.</p>
+          <p class="with"><strong>With WebMCP</strong> Calls <code>check_availability</code> and gets the open times as a list.</p>
+        </li>
+        <li>
+          <h3>Recover from a mistake</h3>
+          <p><strong>Without WebMCP</strong> Has to notice an error message somewhere on the page.</p>
+          <p class="with"><strong>With WebMCP</strong> Gets the reason back, such as “closed on Sundays”, and can try again.</p>
+        </li>
+        <li>
+          <h3>Survive a redesign</h3>
+          <p><strong>Without WebMCP</strong> Can break when a button moves or changes its label.</p>
+          <p class="with"><strong>With WebMCP</strong> Keeps working while the tools stay the same.</p>
+        </li>
+        <li>
+          <h3>Make the booking</h3>
+          <p><strong>Without WebMCP</strong> Nothing tells it to stop before Confirm.</p>
+          <p class="with"><strong>With WebMCP</strong> The tool fills in the form, then waits for you.</p>
+        </li>
+      </ul>
+      <h3>What the shop gets</h3>
+      <ul>
+        <li>It chooses what agents can do, and where a person has to step in.</li>
+        <li>Agents follow the same booking rules as everyone else.</li>
+        <li>The website stays the same for people. The tools sit on top of it.</li>
+      </ul>
+    </section>
+
     <footer>Tidewater is fictional. Nothing leaves this page, and bookings vanish when you reload.</footer>
   </main>
 
@@ -62,6 +100,10 @@
       <button type="button" id="stop-script" hidden>Stop</button>
     </div>
     <p class="hint">A fixed script, not an AI. It calls the same tools an AI agent would, through the browser.</p>
+    <section id="booked" aria-labelledby="booked-heading" hidden>
+      <h3 id="booked-heading">Booked appointments</h3>
+      <ul id="appointments"></ul>
+    </section>
     <ol id="log" aria-live="polite"></ol>
     <p id="log-empty">No tool calls yet.</p>
   </aside>

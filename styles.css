@@ -52,6 +52,16 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 #times label { display: flex; align-items: center; gap: .4rem; border: 1px solid var(--line); border-radius: 6px; padding: 0 .75rem; min-height: 2.75rem; cursor: pointer; font-variant-numeric: tabular-nums; }
 #times label:has(:checked) { border-color: var(--steel); background: #d9eae9; }
 #times input { width: auto; min-height: 0; accent-color: var(--steel); }
+#why { margin-top: 2.5rem; }
+#why h3 { margin: 0; font-size: 1rem; }
+#why p { margin: 0; }
+.compare { list-style: none; margin: 1.25rem 0 1.5rem; padding: 0; border-top: 1px solid var(--line); }
+.compare li { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.compare h3 { grid-column: 1 / -1; }
+.compare p { color: var(--muted); }
+.compare .with { color: var(--ink); }
+.compare strong { display: block; font-size: .85rem; }
+.compare code { font-family: var(--mono); font-size: .9em; overflow-wrap: anywhere; }
 footer { margin-top: 2.5rem; color: var(--muted); font-size: .9rem; }
 
 .activity { background: var(--scan); color: var(--scan-text); padding: 1.75rem 1.5rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
@@ -59,6 +69,11 @@ footer { margin-top: 2.5rem; color: var(--muted); font-size: .9rem; }
 .activity button { border-color: var(--hivis); color: var(--hivis); }
 .activity .hint, #log-empty { color: var(--scan-muted); font-size: .9rem; margin-top: .6rem; }
 .activity code { font-family: var(--mono); overflow-wrap: anywhere; }
+#booked { margin-top: 1.25rem; padding: 1rem; border: 1px solid #2b4448; border-radius: 6px; }
+#booked h3 { margin: 0; font-size: 1rem; }
+#appointments { list-style: none; margin: 0; padding: 0; }
+#appointments li { margin-top: .75rem; overflow-wrap: anywhere; }
+#appointments p { margin: 0; color: var(--scan-muted); font-size: .9rem; }
 #log { list-style: none; margin: 1.25rem 0 0; padding: 0; }
 #log li { border-top: 1px solid #2b4448; padding: .85rem 0; }
 #log .call { display: flex; justify-content: space-between; gap: 1rem; font: 600 .9rem/1.4 var(--mono); }
