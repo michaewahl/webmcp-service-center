@@ -43,7 +43,13 @@
     <section aria-labelledby="booking-heading">
       <h2 id="booking-heading">Book a visit</h2>
       <form id="booking" novalidate>
-        <p id="request-notice" class="notice" tabindex="-1" hidden>An agent filled this in. Check it, change anything you like, then confirm or decline.</p>
+        <div id="request-notice" class="notice" tabindex="-1" hidden>
+          <p>An agent filled this in. Check it, change anything you like, then decide.</p>
+          <div class="row">
+            <button type="submit" class="primary">Confirm booking</button>
+            <button type="button" id="decline">Decline</button>
+          </div>
+        </div>
         <label>Service <select name="serviceId"></select></label>
         <label>Date <input name="date" type="date"></label>
         <fieldset>
@@ -52,10 +58,9 @@
         </fieldset>
         <label>Your name <input name="name" maxlength="80" autocomplete="name"></label>
         <label>Vehicle <input name="vehicle" maxlength="80" placeholder="2019 hatchback"></label>
-        <p id="booking-status" role="status"></p>
-        <div class="row">
+        <p id="booking-status" role="status" tabindex="-1"></p>
+        <div id="booking-actions" class="row">
           <button type="submit" class="primary">Confirm booking</button>
-          <button type="button" id="decline" hidden>Decline</button>
         </div>
       </form>
     </section>
@@ -104,11 +109,20 @@
   <aside class="activity" aria-labelledby="activity-heading">
     <h2 id="activity-heading">Agent activity</h2>
     <p id="support"></p>
-    <div class="row">
-      <button type="button" id="run-script" disabled>Run scripted agent</button>
-      <button type="button" id="stop-script" hidden>Stop</button>
+    <div id="agent-controls">
+      <div class="row">
+        <button type="button" id="run-script" disabled>Run scripted agent</button>
+        <button type="button" id="stop-script" hidden>Stop</button>
+      </div>
+      <p class="hint">A fixed script, not an AI. It calls the same tools an AI agent would, through the browser.</p>
     </div>
-    <p class="hint">A fixed script, not an AI. It calls the same tools an AI agent would, through the browser.</p>
+    <figure id="preview" hidden>
+      <a href="docs/waiting-for-you.png"><img src="docs/waiting-for-you.png" width="1440" height="857" loading="lazy" alt="With WebMCP on: an agent has filled in the booking form, and the page waits for a person to confirm or decline."></a>
+      <figcaption>
+        <p>With WebMCP on, the agent fills in the form, then waits for you to confirm or decline.</p>
+        <p>To try it, use Chrome 159 or later on a computer, turn on <code>chrome://flags/#enable-webmcp-testing</code>, then quit and reopen Chrome.</p>
+      </figcaption>
+    </figure>
     <section id="booked" aria-labelledby="booked-heading" hidden>
       <h3 id="booked-heading">Booked appointments</h3>
       <ul id="appointments"></ul>

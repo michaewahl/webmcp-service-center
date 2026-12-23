@@ -1,3 +1,4 @@
+import { formatDate, formatTime } from "./describe.js";
 import { createLog } from "./log.js";
 import { runScriptedAgent } from "./scripted-agent.js";
 import { createShop, ShopError } from "./shop.js";
@@ -66,7 +67,7 @@ function showTimes(slots, selected) {
     const label = document.createElement("label");
     const radio = document.createElement("input");
     Object.assign(radio, { type: "radio", name: "time", value: time, checked: time === selected });
-    label.append(radio, time);
+    label.append(radio, formatTime(time));
     return label;
   }));
 }
@@ -94,7 +95,7 @@ function appointmentRow({ service, date, time, name, vehicle }) {
   const title = document.createElement("strong");
   title.textContent = service;
   const when = document.createElement("p");
-  when.textContent = `${date} at ${time}`;
+  when.textContent = `${formatDate(date)} at ${formatTime(time)}`;
   const who = document.createElement("p");
   who.textContent = `${name}, ${vehicle}`;
   row.append(title, when, who);
@@ -113,12 +114,13 @@ function labelRunButton() {
   const isRunning = !$("stop-script").hidden;
   const runningLabel = answerAgent ? "Waiting for you" : "Agent running";
   $("run-script").textContent = isRunning ? runningLabel : "Run scripted agent";
+  $("run-script").classList.toggle("waiting", isRunning && Boolean(answerAgent));
 }
 
 function setWaiting(isWaiting) {
   form.classList.toggle("waiting", isWaiting);
   $("request-notice").hidden = !isWaiting;
-  $("decline").hidden = !isWaiting;
+  $("booking-actions").hidden = isWaiting;
   labelRunButton();
 }
 
@@ -160,18 +162,25 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   const booking = attempt(
     () => shop.book(Object.fromEntries(new FormData(form))),
-    (message) => setBookingStatus(message, true),
+    (message) => {
+      setBookingStatus(message, true);
+      if (answerAgent) $("booking-status").focus();
+    },
   );
   if (!booking) return;
   refreshTimes();
   showAppointments();
-  setBookingStatus(`Booked: ${booking.service}, ${booking.date} at ${booking.time}, for ${booking.name}.`);
-  answerAgent?.(booking);
+  const when = `${formatDate(booking.date)} at ${formatTime(booking.time)}`;
+  setBookingStatus(`Booked: ${booking.service}, ${when}, for ${booking.name}.`);
+  if (!answerAgent) return;
+  answerAgent(booking);
+  $("booking-status").focus();
 });
 
 $("decline").addEventListener("click", () => {
   answerAgent?.(null);
   setBookingStatus("Declined. Nothing was booked.");
+  $("booking-status").focus();
 });
 
 async function runScript(modelContext) {
@@ -196,17 +205,22 @@ async function runScript(modelContext) {
   }
 }
 
+const serviceName = (id) => shop.services().find((service) => service.id === id)?.name;
+
 async function connectAgents() {
   const { modelContext } = document;
   if (!modelContext) {
-    $("support").textContent = "WebMCP is off in this browser. The shop still works by hand. To let agents in, use Chrome 159 or later, enable chrome://flags/#enable-webmcp-testing and relaunch.";
+    $("support").textContent = "WebMCP is off in this browser, so agents can't use the tools here. You can still book by hand.";
+    $("agent-controls").hidden = true;
+    $("log-empty").hidden = true;
+    $("preview").hidden = false;
     return;
   }
   await registerTools({
     modelContext,
     shop,
     page: { showServices, showAvailability, requestBooking },
-    onCall: createLog($("log"), $("log-empty")),
+    onCall: createLog($("log"), $("log-empty"), serviceName),
   });
   $("support").textContent = "WebMCP is on. Three tools are registered on this page.";
   $("run-script").disabled = false;

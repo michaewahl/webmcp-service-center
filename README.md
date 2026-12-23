@@ -28,7 +28,7 @@ This demo offers three tools:
 | `check_availability` | Lists open times for a service on a date |
 | `book_appointment` | Fills in the form, then waits for a person to confirm, edit or decline |
 
-The side panel shows every tool call: what went in, what came out, and what is waiting for you. Booked appointments are listed there too.
+The side panel says what each tool call did and what is waiting for you. Open a tool name there to see the exact input and result. Booked appointments are listed there too.
 
 ## Run it
 
@@ -55,6 +55,7 @@ To try a real model, Google's [Model Context Tool Inspector](https://chromewebst
 - `src/shop.js` holds the shop's rules. People and agents go through the same ones.
 - `src/tools.js` registers the three tools with `document.modelContext.registerTool()`.
 - `src/app.js` runs the page. The form's submit handler is the only place that books.
+- `src/describe.js` puts dates, times and tool calls into words for people.
 - `src/scripted-agent.js` is the script behind the button.
 
 Run the tests with `npm test` (tested on Node 26).

@@ -12,7 +12,7 @@ A one-page fictional shop ("Tidewater Auto Service") that works fully by hand. W
 | `check_availability` | read-only | Open slots for a service on a date; the page shows them |
 | `book_appointment` | consequential | Fills the form, then waits. Only a person's click on Confirm books it |
 
-A side panel logs every tool call: name, input, result and status.
+A side panel says what every tool call did in plain words, with its status. The tool name opens the exact input and result.
 
 Once something is booked, the panel also lists the booked appointments, newest first, whether a person or an agent started them.
 
@@ -22,11 +22,12 @@ A "Run scripted agent" button drives the tools through the browser's own `getToo
 
 ## Acceptance criteria
 1. People and agents go through the same shop logic; there is no second code path.
-2. `book_appointment` never books without a person's click. Decline and abort both leave nothing booked. While a request waits, no tool call changes the form.
+2. `book_appointment` never books without a person's click. Confirm and Decline sit beside the notice and stay in view while a request waits. Decline and abort both leave nothing booked. While a request waits, no tool call changes the form.
 3. Bad input (unknown service, past or malformed date, closed day, taken slot, missing name) returns a clear error and changes nothing.
 4. Text from an agent is rendered as text, never as HTML.
-5. Without WebMCP the page still works and says how to turn it on.
+5. Without WebMCP the page still works, shows a picture of an agent run and says how to turn it on.
 6. No build step and no runtime dependencies. One command each to run and to test.
+7. People see dates and times such as "Thu, Dec 24" and "2:30 PM". Agents always get `2026-12-24` and `14:30`.
 
 ## Out of scope
 Backend, real bookings, payments, accounts, a built-in LLM.
