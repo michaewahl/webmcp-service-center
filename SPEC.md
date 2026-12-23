@@ -1,0 +1,28 @@
+# WebMCP service center demo: spec
+
+## Why
+Show, in under a minute, what WebMCP changes: an agent calls named tools on a page instead of guessing from pixels and DOM. Audience: engineers and leaders arriving from a LinkedIn post, and anyone cloning the public repo.
+
+## Behavior
+A one-page fictional shop ("Tidewater Auto Service") that works fully by hand. Where the browser supports WebMCP it also registers three tools:
+
+| Tool | Kind | Result |
+|---|---|---|
+| `search_services` | read-only | Matching services; the page's list filters to match |
+| `check_availability` | read-only | Open slots for a service on a date; the page shows them |
+| `book_appointment` | consequential | Fills the form, then waits. Only a person's click on Confirm books it |
+
+A side panel logs every tool call: name, input, result and status.
+
+A "Run scripted agent" button drives the tools through the browser's own `getTools()` and `executeTool()`, so the demo works without an API key. It is labelled as a script, not an AI.
+
+## Acceptance criteria
+1. People and agents go through the same shop logic; there is no second code path.
+2. `book_appointment` never books without a person's click. Decline and abort both leave nothing booked. While a request waits, no tool call changes the form.
+3. Bad input (unknown service, past or malformed date, closed day, taken slot, missing name) returns a clear error and changes nothing.
+4. Text from an agent is rendered as text, never as HTML.
+5. Without WebMCP the page still works and says how to turn it on.
+6. No build step and no runtime dependencies. One command each to run and to test.
+
+## Out of scope
+Backend, real bookings, payments, accounts, a built-in LLM.

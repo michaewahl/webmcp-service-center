@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Tidewater Auto Service: a WebMCP demo</title>
+  <meta name="description" content="A fictional service shop that people and AI agents can both use, built with WebMCP.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <main class="shop">
+    <header>
+      <p class="shop-name">Tidewater Auto Service</p>
+      <h1>What is the car doing?</h1>
+      <p class="lede">Describe it, pick a time, and book. An AI agent can do the first two for you. Only you can do the last one.</p>
+    </header>
+
+    <section aria-labelledby="services-heading">
+      <h2 id="services-heading">Services</h2>
+      <form id="search" role="search">
+        <label for="query">Service or symptom</label>
+        <div class="row">
+          <input id="query" type="search" maxlength="80" placeholder="squeaky brakes" autocomplete="off">
+          <button type="submit">Search</button>
+        </div>
+      </form>
+      <p id="search-status" role="status"></p>
+      <ul id="services"></ul>
+    </section>
+
+    <section aria-labelledby="booking-heading">
+      <h2 id="booking-heading">Book a visit</h2>
+      <form id="booking" novalidate>
+        <p id="request-notice" class="notice" tabindex="-1" hidden>An agent filled this in. Check it, change anything you like, then confirm or decline.</p>
+        <label>Service <select name="serviceId"></select></label>
+        <label>Date <input name="date" type="date"></label>
+        <fieldset>
+          <legend>Time</legend>
+          <div id="times"></div>
+        </fieldset>
+        <label>Your name <input name="name" maxlength="80" autocomplete="name"></label>
+        <label>Vehicle <input name="vehicle" maxlength="80" placeholder="2019 hatchback"></label>
+        <p id="booking-status" role="status"></p>
+        <div class="row">
+          <button type="submit" class="primary">Confirm booking</button>
+          <button type="button" id="decline" hidden>Decline</button>
+        </div>
+      </form>
+    </section>
+
+    <footer>Tidewater is fictional. Nothing leaves this page, and bookings vanish when you reload.</footer>
+  </main>
+
+  <aside class="activity" aria-labelledby="activity-heading">
+    <h2 id="activity-heading">Agent activity</h2>
+    <p id="support"></p>
+    <div class="row">
+      <button type="button" id="run-script" disabled>Run scripted agent</button>
+      <button type="button" id="stop-script" hidden>Stop</button>
+    </div>
+    <p class="hint">A fixed script, not an AI. It calls the same tools an AI agent would, through the browser.</p>
+    <ol id="log" aria-live="polite"></ol>
+    <p id="log-empty">No tool calls yet.</p>
+  </aside>
+</body>
+</html>
